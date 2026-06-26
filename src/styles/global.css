@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+
+  --color-light-white: #f1f6f4;
+  --color-light-yellow: #ffc801;
+  --color-light-green: #114c5a;
+  --color-dark-white: #d9e8e2;
+  --color-dark-yellow: #ff9932;
+  --color-dark-green: #172b36;
+}
+
+

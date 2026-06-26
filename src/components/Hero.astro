@@ -1,0 +1,135 @@
+<section
+   
+    data-hero
+    class="relative mx-auto max-w-7xl px-6 py-16 md:py-32 text-center min-h-screen"
+>
+    <div
+        class="pointer-events-none absolute inset-0 flex items-center justify-center"
+    >
+        <div
+            class="h-[600px] w-[600px] rounded-full bg-light-yellow/10 blur-3xl"
+        >
+        </div>
+    </div>
+
+    <div
+       
+       
+        class="relative inline-flex items-center gap-2 font-mono text-xs text-dark-green/30 mb-8"
+    >
+        <!-- <span class="w-4 h-px bg-dark-green/20"></span> -->
+        <div
+            class="outline-1 outline-dark-white px-2 py-1 bg-linear-90 from-neutral-100 to-light-white rounded-2xl"
+        >
+            v2.0 — autonomous data pipelines
+        </div>
+        <!-- <span class="w-4 h-px bg-dark-green/20"></span> -->
+    </div>
+
+    <h1
+       
+       
+        class="relative text-5xl md:text-7xl font-bold text-light-green tracking-tight leading-snug stagger-item"
+        style="--i: 0"
+    >
+        Auto-pilot for your data<br />
+        <span class="text-light-green">unlock</span>
+        <span class="text-dark-yellow font-mono italic"
+            >{" "} speed of AI</span
+        >
+    </h1>
+
+    <div
+       
+       
+        class="relative mt-8 flex items-center justify-center gap-3 font-mono text-sm text-dark-green/40"
+    >
+        <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-yellow/80"
+            ></span>
+            10k+ pipelines
+        </span>
+        <span class="w-px h-3 bg-dark-green/15"></span>
+        <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-green/60"
+            ></span>
+            99.97% uptime
+        </span>
+        <span class="w-px h-3 bg-dark-green/15"></span>
+        <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-yellow/70"
+            ></span>
+            40% fewer incidents
+        </span>
+    </div>
+
+    <p
+       
+       
+       
+        class="relative font-sans text-lg text-dark-green/60 mt-8 max-w-2xl mx-auto leading-relaxed stagger-item"
+        style="--i: 1"
+    >
+        synth.ai ingests, transforms, and orchestrates your data
+        pipelines with autonomous AI agents, so your team can focus on
+        insights, not infrastructure.
+    </p>
+
+    <div
+       
+       
+        class="relative mt-10 flex items-center justify-center gap-4 stagger-item"
+        style="--i: 2"
+    >
+        <a
+            href="#"
+            class="font-sans text-sm font-semibold rounded-lg text-light-white px-6 py-3 transition-all duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-yellow focus-visible:ring-offset-2 cta-primary"
+        >
+            Start building free
+        </a>
+        <a
+            href="#"
+            class="font-sans text-sm font-semibold rounded-lg px-6 py-3 transition-all duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-yellow focus-visible:ring-offset-2 cta-secondary"
+        >
+            Talk to sales
+        </a>
+    </div>
+</section>
+
+<style>
+  .stagger-item {
+    animation: blur-in 250ms cubic-bezier(0.25, 1, 0.5, 1) backwards;
+    animation-delay: calc(var(--i) * 120ms);
+  }
+
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  .cta-primary {
+    background: #172b36;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .cta-primary:hover {
+    color: #ffc801;
+    background: #1e3342;
+  }
+
+  .cta-secondary {
+    color: #172b36;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+  .cta-secondary:hover {
+    color: #ff9932;
+    box-shadow: inset 0 0 0 1px #ff9932;
+  }
+</style>

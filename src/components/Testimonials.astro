@@ -1,0 +1,236 @@
+---
+import SectionWide from '../layouts/SectionWide.astro';
+import ChevronLeftIcon from '../assets/svg/chevron-left.svg';
+import ChevronRightIcon from '../assets/svg/chevron-right.svg';
+
+const testimonials = [
+  {
+    quote: 'synth.ai cut our pipeline engineering time by 70%. The AI agents handle schema drift automatically — something we used to dedicate a full team to.',
+    author: 'Dr. Priya Sharma',
+    role: 'Head of Data Engineering',
+    company: 'Finlytics',
+  },
+  {
+    quote: 'We evaluated every data orchestration platform on the market. synth.ai was the only one that truly automated the boring parts. Our analysts love it.',
+    author: 'Marcus Chen',
+    role: 'VP of Data Infrastructure',
+    company: 'PayBridge',
+  },
+  {
+    quote: 'The pricing is transparent, the platform is rock-solid, and the support team actually understands our use case. Refreshingly good experience.',
+    author: 'Amara Okafor',
+    role: 'CTO',
+    company: 'HealthStack',
+  },
+];
+---
+
+<SectionWide id="testimonials" class="bg-dark-white py-28 md:py-36 overflow-x-hidden">
+  <div class="mx-auto max-w-4xl px-6 text-center">
+    <div>
+      <h2 class="font-mono text-4xl md:text-5xl text-dark-green mb-2 text-balance">
+        Trusted by data teams
+      </h2>
+      <p class="font-sans text-dark-green/50 text-sm mb-16">
+        See what engineering leaders are saying.
+      </p>
+    </div>
+
+    <div id="carousel" class="relative select-none reveal-carousel">
+      <div class="overflow-hidden rounded-xl">
+        <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out will-change-transform">
+          {testimonials.map((t, i) => (
+            <article class="w-full shrink-0 px-4" data-slide={i}>
+              <div class="bg-white rounded-xl p-10 md:p-14 max-w-3xl mx-auto testimonial-card testimonial-content">
+                <div class="flex justify-center gap-1.5 mb-8">
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" class="shrink-0">
+                      <path d="M8 1.5l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 10.25l-3.52 1.85.67-3.93L2.3 5.64l3.94-.57L8 1.5z" fill="#ffc801"/>
+                    </svg>
+                  ))}
+                </div>
+
+                <blockquote class="font-sans text-lg md:text-xl lg:text-2xl text-dark-green leading-relaxed max-w-2xl mx-auto font-light">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+
+                <div class="mt-10 flex items-center justify-center gap-4">
+                  <div class="w-11 h-11 rounded-full bg-dark-green flex items-center justify-center shrink-0">
+                    <span class="font-sans text-sm font-semibold text-light-white">
+                      {t.author.split(' ').map((n) => n[0]).join('')}
+                    </span>
+                  </div>
+                  <div class="text-left">
+                    <cite class="font-sans text-sm font-semibold text-dark-green not-italic">{t.author}</cite>
+                    <p class="font-sans text-xs text-dark-green/50">{t.role} &middot; {t.company}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <button id="prev-btn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-6 w-10 h-10 rounded-full bg-white border-0 text-dark-green/60 hover:text-dark-green flex items-center justify-center transition-all duration-150 ease-out cursor-pointer active:scale-90 testimonial-nav" aria-label="Previous testimonial">
+        <ChevronLeftIcon width={18} height={18} />
+      </button>
+
+      <button id="next-btn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-6 w-10 h-10 rounded-full bg-white border-0 text-dark-green/60 hover:text-dark-green flex items-center justify-center transition-all duration-150 ease-out cursor-pointer active:scale-90 testimonial-nav" aria-label="Next testimonial">
+        <ChevronRightIcon width={18} height={18} />
+      </button>
+    </div>
+
+    <div class="flex items-center justify-center gap-2.5 mt-10">
+      {testimonials.map((_, i) => (
+        <button
+          class="testimonial-dot w-2 h-2 rounded-full bg-dark-green/20 transition-all duration-200 ease-out cursor-pointer hover:bg-dark-green/40"
+          data-dot={i}
+          aria-label={`Go to testimonial ${i + 1}`}
+        ></button>
+      ))}
+    </div>
+  </div>
+</SectionWide>
+
+<style>
+  .reveal-carousel {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms cubic-bezier(0.25, 1, 0.5, 1), transform 600ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .reveal-carousel.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .testimonial-content {
+    animation: fade-slide-up 450ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  @keyframes fade-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .testimonial-card {
+    box-shadow:
+      0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+      0px 1px 2px -1px rgba(0, 0, 0, 0.05),
+      0px 4px 8px 0px rgba(0, 0, 0, 0.03);
+  }
+
+  .testimonial-nav {
+    box-shadow:
+      0px 0px 0px 1px rgba(0, 0, 0, 0.04),
+      0px 1px 2px -1px rgba(0, 0, 0, 0.04);
+  }
+
+  .testimonial-dot[data-active="true"] {
+    background-color: #ffc801;
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-carousel {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .testimonial-content {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const track = document.getElementById('carousel-track');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    const total = dots.length;
+
+    if (!track || total === 0) return;
+
+    let current = 0;
+    let interval = null;
+
+    function animateContent() {
+      const slides = track.querySelectorAll('article');
+      slides.forEach((slide, i) => {
+        const content = slide.querySelector('.testimonial-content');
+        if (!content) return;
+        if (i === current) {
+          content.style.animation = 'none';
+          requestAnimationFrame(() => {
+            content.style.animation = 'fade-slide-up 450ms cubic-bezier(0.25, 1, 0.5, 1) both';
+          });
+        } else {
+          content.style.animation = 'none';
+        }
+      });
+    }
+
+    function goTo(index) {
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      current = index;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.setAttribute('data-active', i === current ? 'true' : 'false');
+      });
+      animateContent();
+    }
+
+    function startAuto() {
+      stopAuto();
+      interval = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    function stopAuto() {
+      if (interval) { clearInterval(interval); interval = null; }
+    }
+
+    goTo(0);
+
+    prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.getAttribute('data-dot')));
+        startAuto();
+      });
+    });
+
+    const carousel = document.getElementById('carousel');
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { goTo(current - 1); startAuto(); }
+      if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+    });
+
+    startAuto();
+
+    // Scroll reveal for carousel
+    const testimonialObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        testimonialObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    const carouselEl = document.querySelector('.reveal-carousel');
+    if (carouselEl) testimonialObserver.observe(carouselEl);
+  })();
+</script>

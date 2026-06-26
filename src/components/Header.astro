@@ -1,0 +1,138 @@
+---
+import Logo from './common/Logo.astro';
+
+const NAV_LINKS = [
+  { label: 'Features', href: '#features' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Testimonials', href: '#testimonials' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50" id="site-header">
+  <div class="backdrop" id="header-backdrop"></div>
+
+  <nav class="mx-auto flex items-center justify-between px-10 py-4" id="header-nav">
+    <Logo />
+
+    <ul class="hidden md:flex items-center gap-8">
+      {
+        NAV_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="font-sans text-sm text-dark-green/60 hover:text-dark-green transition-colors duration-150 ease-out"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href="#"
+      class="font-sans text-sm font-semibold rounded-lg bg-dark-green text-light-white px-5 py-2.5 hover:opacity-90 transition-opacity duration-150 ease-out"
+    >
+      Get Started
+    </a>
+  </nav>
+</header>
+
+<style>
+  #site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(241, 246, 244, 0.8);
+  }
+
+  #site-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((100% - 1280px) / 2 + 24px);
+    right: calc((100% - 1280px) / 2 + 24px);
+    border-left: 1px solid rgba(23, 43, 54, 0.06);
+    border-right: 1px solid rgba(23, 43, 54, 0.06);
+    border-bottom: 1px solid rgba(23, 43, 54, 0.06);
+    pointer-events: none;
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    height: 200%;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to bottom, black 0% 50%, transparent 50% 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0% 50%, transparent 50% 100%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  #header-nav {
+    max-width: 1280px;
+    transition: max-width 200ms ease-out, padding 200ms ease-out;
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #site-header {
+      background: rgba(241, 246, 244, 0.95);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #header-nav {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('site-header');
+    const backdrop = document.getElementById('header-backdrop');
+    const nav = document.getElementById('header-nav');
+    if (!header || !backdrop || !nav) return;
+
+    let ticking = false;
+
+    const update = () => {
+      const scrollY = window.scrollY;
+      const maxScroll = 300;
+      const progress = Math.min(scrollY / maxScroll, 1);
+
+      const blur = Math.round((4 + progress * 20) * 10) / 10;
+      const cssBlur = `blur(${blur}px)`;
+      backdrop.style.backdropFilter = cssBlur;
+      backdrop.style.webkitBackdropFilter = cssBlur;
+
+      const bg = Math.round((0.8 + progress * 0.15) * 100) / 100;
+      header.style.backgroundColor = `rgba(241, 246, 244, ${bg})`;
+
+      const maxWidth = Math.round(1280 - progress * 320);
+      nav.style.maxWidth = `${maxWidth}px`;
+
+      const px = Math.round(40 - progress * 16);
+      const py = Math.round(16 - progress * 4);
+      nav.style.paddingLeft = `${px}px`;
+      nav.style.paddingRight = `${px}px`;
+      nav.style.paddingTop = `${py}px`;
+      nav.style.paddingBottom = `${py}px`;
+
+      ticking = false;
+    };
+
+    update();
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+  })();
+</script>

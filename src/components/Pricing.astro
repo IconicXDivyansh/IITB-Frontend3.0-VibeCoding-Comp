@@ -1,0 +1,308 @@
+---
+import SectionWide from '../layouts/SectionWide.astro';
+
+const tiers = [
+  { key: 'starter', name: 'Starter', desc: 'For small teams getting started.', popular: false },
+  { key: 'pro', name: 'Pro', desc: 'For growing teams that need reliable pipelines.', popular: true },
+  { key: 'enterprise', name: 'Enterprise', desc: 'For organizations with complex infrastructure.', popular: false },
+];
+
+const features = [
+  { name: 'Active pipelines', starter: '5', pro: '50', enterprise: 'Unlimited' },
+  { name: 'API calls / month', starter: '1,000', pro: '50,000', enterprise: 'Unlimited' },
+  { name: 'Connectors', starter: 'Basic', pro: 'All', enterprise: 'Custom' },
+  { name: 'Schema drift detection', starter: false, pro: true, enterprise: true },
+  { name: 'Email support', starter: true, pro: true, enterprise: true },
+  { name: 'Priority support', starter: false, pro: true, enterprise: true },
+  { name: 'Slack integration', starter: false, pro: true, enterprise: true },
+  { name: 'Dedicated support', starter: false, pro: false, enterprise: true },
+  { name: 'On-premise deployment', starter: false, pro: false, enterprise: true },
+  { name: 'SSO & RBAC', starter: false, pro: false, enterprise: true },
+  { name: 'SLA guarantee', starter: false, pro: false, enterprise: true },
+];
+---
+
+<SectionWide id="pricing" class="bg-gradient-to-b from-light-green to-dark-white py-16 overflow-x-hidden">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 class="font-mono text-4xl text-center text-light-white mb-2 text-balance">
+      Pricing
+    </h2>
+    <p class="font-sans text-light-white/50 text-center max-w-2xl mx-auto mb-6 leading-relaxed text-sm">
+      Simple, predictable pricing. No hidden fees, no surprise overages.
+    </p>
+
+    <div id="pricing-controls" class="flex flex-col items-center gap-2 mb-6">
+      <div role="group" aria-label="Currency" class="flex items-center rounded-lg bg-light-white/10 p-0.5">
+        <button data-currency="usd" class="currency-btn px-3 py-1.5 font-sans text-xs font-semibold rounded-md transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer text-light-white/50" aria-pressed="true">$ USD</button>
+        <button data-currency="eur" class="currency-btn px-3 py-1.5 font-sans text-xs font-semibold rounded-md transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer text-light-white/50" aria-pressed="false">€ EUR</button>
+        <button data-currency="inr" class="currency-btn px-3 py-1.5 font-sans text-xs font-semibold rounded-md transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer text-light-white/50" aria-pressed="false">₹ INR</button>
+      </div>
+
+      <div role="group" aria-label="Billing cycle" class="flex items-center rounded-lg bg-light-white/10 p-0.5">
+        <button data-billing="monthly" class="billing-btn px-4 py-1.5 font-sans text-xs font-semibold rounded-md transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer text-light-white/50" aria-pressed="true">Monthly</button>
+        <button data-billing="annual" class="billing-btn px-4 py-1.5 font-sans text-xs font-semibold rounded-md transition-all duration-150 ease-out active:scale-[0.96] cursor-pointer text-light-white/50" aria-pressed="false">Annual <span class="text-dark-yellow font-sans text-xs font-semibold ml-1">-20%</span></button>
+      </div>
+    </div>
+
+    <div class="grid gap-5 md:gap-0 md:grid-cols-[1fr_1.15fr_1fr] max-w-5xl mx-auto items-start overflow-visible" style="perspective: 1200px;">
+      {
+        tiers.map((tier, i) => {
+          const isPro = tier.key === 'pro';
+          const isEnterprise = tier.key === 'enterprise';
+          return (
+          <article
+           
+            class={`rounded-xl flex flex-col ${
+              isPro ? 'bg-[#fffef5] p-6 ring-1 ring-light-yellow/20 relative z-0 md:z-10 scale-100 md:scale-[1.03] origin-center' :
+              tier.key === 'starter' ? 'bg-white p-5 relative z-0' :
+              'bg-white p-5 relative z-0'
+            } pricing-card reveal-card`}
+            data-tier={tier.key}
+            data-index={i}
+          >
+            {isPro && (
+              <span class="self-start font-sans text-[10px] font-bold text-white bg-dark-yellow px-2 py-0.5 rounded-md uppercase tracking-wider mb-3">Most popular</span>
+            )}
+
+            <h3 class={`font-sans font-semibold text-dark-green ${isPro ? 'text-base' : 'text-sm'}`}>{tier.name}</h3>
+            <p class={`font-sans text-dark-green/60 leading-relaxed mt-0.5 ${isPro ? 'text-xs' : 'text-[11px]'}`}>{tier.desc}</p>
+
+            <div class={`${isPro ? 'mt-6 mb-5' : 'mt-4 mb-4'}`}>
+              <span class={`font-mono font-bold text-dark-green tabular-nums ${isPro ? 'text-4xl' : 'text-3xl'}`} data-price-tier={tier.key}>$29</span>
+              <span class="font-sans text-sm text-dark-green/40 align-baseline ml-0.5" data-period>/month</span>
+            </div>
+
+            <a
+              href="#"
+              class={`font-sans text-xs font-semibold rounded-lg text-center px-5 py-2.5 transition-all duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-yellow focus-visible:ring-offset-2 pricing-cta`}
+              data-variant={isPro ? 'primary' : isEnterprise ? 'enterprise' : 'secondary'}
+            >
+              {isEnterprise ? 'Contact sales' : 'Start building free'}
+            </a>
+
+            <div class={`${isEnterprise ? 'mt-5 pt-5' : 'mt-4 pt-4'} border-t border-dark-green/10`}>
+              <p class="font-sans text-[10px] font-semibold text-dark-green/40 uppercase tracking-wider mb-3">What's included</p>
+              <ul class="space-y-2">
+                {features.map((f) => {
+                  const val = f[tier.key];
+                  const included = val === true;
+                  const isValue = typeof val === 'string';
+                  return (
+                    <li class="flex items-start gap-2.5 font-sans text-xs text-dark-green/70">
+                      {included || isValue ? (
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-0.5 shrink-0 text-light-green">
+                          <path d="M8 3a1 1 0 0 1 1 1v3h3a1 1 0 1 1 0 2H9v3a1 1 0 1 1-2 0V9H4a1 1 0 1 1 0-2h3V4a1 1 0 0 1 1-1z" fill="currentColor"/>
+                        </svg>
+                      ) : (
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-0.5 shrink-0 text-red-400/70">
+                          <path d="M4.3 4.3a1 1 0 0 1 1.4 0L8 6.6l2.3-2.3a1 1 0 1 1 1.4 1.4L9.4 8l2.3 2.3a1 1 0 0 1-1.4 1.4L8 9.4l-2.3 2.3a1 1 0 0 1-1.4-1.4L6.6 8 4.3 5.7a1 1 0 0 1 0-1.4z" fill="currentColor"/>
+                        </svg>
+                      )}
+                      <span class="flex-1">{isValue ? `${f.name} \u2014 ${val}` : f.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</SectionWide>
+
+<style>
+  .pricing-card {
+    transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .pricing-card[data-tier="starter"],
+  .pricing-card[data-tier="enterprise"] {
+    box-shadow:
+      0px 0px 0px 1px rgba(0, 0, 0, 0.04),
+      0px 1px 2px -1px rgba(0, 0, 0, 0.03);
+  }
+
+  .pricing-card[data-tier="pro"] {
+    box-shadow:
+      0px 0px 0px 1px rgba(255, 200, 1, 0.35),
+      0px 2px 8px -2px rgba(255, 200, 1, 0.2),
+      0px 8px 24px 0px rgba(255, 200, 1, 0.12),
+      0px 16px 48px 0px rgba(255, 200, 1, 0.08),
+      0px 24px 80px 0px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pricing-card[data-tier="starter"]:hover,
+    .pricing-card[data-tier="enterprise"]:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+        0px 2px 4px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    .pricing-card[data-tier="pro"]:hover {
+      transform: translateY(-6px) scale(1.06);
+      box-shadow:
+        0px 0px 0px 1px rgba(255, 200, 1, 0.5),
+        0px 4px 12px -2px rgba(255, 200, 1, 0.25),
+        0px 12px 32px 0px rgba(255, 200, 1, 0.15),
+        0px 24px 64px 0px rgba(255, 200, 1, 0.1),
+        0px 32px 96px 0px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .pricing-cta[data-variant="primary"] {
+    background: #172b36;
+    color: #f1f6f4;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .pricing-cta[data-variant="primary"]:hover {
+    color: #ffc801;
+    background: #1e3342;
+  }
+
+  .pricing-cta[data-variant="secondary"] {
+    background: transparent;
+    color: #172b36;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+
+  .pricing-cta[data-variant="secondary"]:hover {
+    background: rgba(0, 0, 0, 0.03);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .pricing-cta[data-variant="enterprise"] {
+    background: transparent;
+    color: #172b36;
+    box-shadow: inset 0 0 0 1.5px #172b36;
+  }
+
+  .pricing-cta[data-variant="enterprise"]:hover {
+    background: #172b36;
+    color: #f1f6f4;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .active-currency,
+  .active-billing {
+    background: #f1f6f4;
+    color: #172b36;
+  }
+
+  .reveal-card {
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity 500ms cubic-bezier(0.25, 1, 0.5, 1),
+      transform 500ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .reveal-card.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-card {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .pricing-card {
+      transition: none;
+    }
+    .pricing-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const PRICING_MATRIX = {
+      starter:   { base: 29,   regions: { usd: 1, inr: 83, eur: 0.92 } },
+      pro:       { base: 99,   regions: { usd: 1, inr: 83, eur: 0.92 } },
+      enterprise: { base: 299, regions: { usd: 1, inr: 83, eur: 0.92 } },
+    };
+    const ANNUAL_DISCOUNT = 0.8;
+    const CURRENCY_META = { usd: { symbol: '$', label: 'USD' }, eur: { symbol: '€', label: 'EUR' }, inr: { symbol: '₹', label: 'INR' } };
+
+    let currentCurrency = 'usd';
+    let currentBilling = 'monthly';
+
+    const priceEls = document.querySelectorAll('[data-price-tier]');
+    const periodEl = document.querySelector('[data-period]');
+
+    function formatPrice(tierKey) {
+      const tier = PRICING_MATRIX[tierKey];
+      const rate = tier.regions[currentCurrency];
+      const raw = tier.base * rate * (currentBilling === 'annual' ? ANNUAL_DISCOUNT : 1);
+      return currentCurrency === 'inr' ? Math.round(raw).toLocaleString('en-IN') : Math.round(raw).toLocaleString('en-US');
+    }
+
+    function updatePrices() {
+      priceEls.forEach((el) => {
+        const tierKey = el.getAttribute('data-price-tier');
+        const price = formatPrice(tierKey);
+        el.textContent = `${CURRENCY_META[currentCurrency].symbol}${price}`;
+      });
+      periodEl.textContent = currentBilling === 'annual' ? '/year' : '/month';
+    }
+
+    document.querySelectorAll('.currency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const currency = btn.getAttribute('data-currency');
+        if (currency === currentCurrency) return;
+
+        document.querySelectorAll('.currency-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('active-currency');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('active-currency');
+
+        currentCurrency = currency;
+        updatePrices();
+      });
+    });
+
+    document.querySelectorAll('.billing-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const billing = btn.getAttribute('data-billing');
+        if (billing === currentBilling) return;
+
+        document.querySelectorAll('.billing-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('active-billing');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('active-billing');
+
+        currentBilling = billing;
+        updatePrices();
+      });
+    });
+
+    document.querySelector('.currency-btn[data-currency="usd"]')?.classList.add('active-currency');
+    document.querySelector('.billing-btn[data-billing="monthly"]')?.classList.add('active-billing');
+
+    // Staggered scale-in reveal
+    const pricingObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = parseInt(el.dataset.index ?? '0') * 120;
+        el.style.transitionDelay = `${delay}ms`;
+        el.classList.add('visible');
+        pricingObserver.unobserve(el);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.pricing-card').forEach((card) => {
+      pricingObserver.observe(card);
+    });
+  })();
+</script>

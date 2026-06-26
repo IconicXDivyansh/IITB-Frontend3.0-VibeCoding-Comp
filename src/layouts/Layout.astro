@@ -1,15 +1,33 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+---
 <!doctype html>
 <html lang="en">
 	<head>
+		<script is:inline>document.documentElement.setAttribute('data-js','')</script>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+ 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<Font cssVariable="--font-inter" preload />
+		<Font cssVariable="--font-mono" />
+		<title>synth.ai — AI-Driven Data Automation Platform</title>
+		<meta name="description" content="synth.ai ingests, transforms, and orchestrates your data pipelines with autonomous AI agents." />
+		<meta property="og:title" content="synth.ai — AI-Driven Data Automation Platform" />
+		<meta property="og:description" content="Automate your data at the speed of AI." />
+		<meta property="og:type" content="website" />
+		<meta name="robots" content="index, follow" />
 	</head>
 	<body>
+		<div class="page-lines" aria-hidden="true">
+			<div class="page-line page-line-left"></div>
+			<div class="page-line page-line-right"></div>
+		</div>
 		<slot />
+
+
 	</body>
 </html>
 
@@ -18,6 +36,57 @@
 	body {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+	}
+
+	body {
+		background-color: #f1f6f4;
+		color: #172b36;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	.page-lines {
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 40;
+		display: none;
+	}
+
+	.page-line {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+	}
+
+	.page-line-left {
+		left: calc((100% - 1280px) / 2 + 24px);
+		background: linear-gradient(
+			to bottom,
+			transparent 0%,
+			rgba(23, 43, 54, 0.06) 20%,
+			rgba(255, 200, 1, 0.08) 50%,
+			rgba(23, 43, 54, 0.06) 80%,
+			transparent 100%
+		);
+	}
+
+	.page-line-right {
+		right: calc((100% - 1280px) / 2 + 24px);
+		background: linear-gradient(
+			to bottom,
+			transparent 0%,
+			rgba(23, 43, 54, 0.06) 20%,
+			rgba(255, 200, 1, 0.08) 50%,
+			rgba(23, 43, 54, 0.06) 80%,
+			transparent 100%
+		);
+	}
+
+	@media (min-width: 1024px) {
+		.page-lines {
+			display: block;
+		}
 	}
 </style>

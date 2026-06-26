@@ -1,0 +1,612 @@
+---
+import SectionCentered from "../layouts/SectionCentered.astro";
+import CogIcon from "../assets/svg/cog-8-tooth.svg";
+import ArrowPathIcon from "../assets/svg/arrow-path.svg";
+import ChartPieIcon from "../assets/svg/chart-pie.svg";
+import ArrowTrendingUpIcon from "../assets/svg/arrow-trending-up.svg";
+import CubeIcon from "../assets/svg/cube-16-solid.svg";
+import LinkIcon from "../assets/svg/link.svg";
+
+interface Feature {
+    title: string;
+    desc: string;
+    wide: boolean;
+    tall: boolean;
+    icon: any;
+}
+
+const features: Feature[] = [
+    {
+        title: "AI Pipeline Orchestration",
+        desc: "Autonomous agents manage your entire ETL workflow from ingestion to delivery, adapting to schema changes and volume spikes without manual intervention.",
+        wide: true,
+        tall: false,
+        icon: CogIcon,
+    },
+    {
+        title: "Schema Drift Detection",
+        desc: "Monitor upstream sources for structural changes and automatically propagate updated schemas downstream. No more broken pipelines from unexpected field renames.",
+        wide: false,
+        tall: false,
+        icon: ArrowPathIcon,
+    },
+    {
+        title: "Self-Healing Pipelines",
+        desc: "When a connector fails or a transformation errors, synth.ai diagnoses root causes and applies remediation autonomously. Incident response drops from hours to seconds.",
+        wide: false,
+        tall: true,
+        icon: ChartPieIcon,
+    },
+    {
+        title: "Real-Time Data Quality",
+        desc: "Continuous validation at every pipeline stage. Catch anomalies, duplicates, and outliers before they reach your warehouse or feed your models.",
+        wide: true,
+        tall: false,
+        icon: ArrowTrendingUpIcon,
+    },
+    {
+        title: "Multi-Source Ingestion",
+        desc: "Connect to any source — databases, APIs, streams, object stores — with intelligent connectors that handle rate limits, auth rotation, and backpressure.",
+        wide: false,
+        tall: false,
+        icon: CubeIcon,
+    },
+    {
+        title: "Intelligent Transformations",
+        desc: "Describe your desired output in natural language. synth.ai generates the transformation logic, validates it against your data, and optimizes for scale.",
+        wide: false,
+        tall: false,
+        icon: LinkIcon,
+    },
+];
+---
+
+<SectionCentered id="features" class="py-24">
+    <div class="reveal-heading">
+        <h2 class="font-sans text-5xl text-center text-dark-green mb-4">
+            Everything you need to <span class="text-light-yellow">ship data</span>
+        </h2>
+        <p
+            
+            
+            class="font-sans text-dark-green/60 text-center max-w-2xl mx-auto mb-16 leading-relaxed"
+        >
+            From ingestion to quality assurance, synth.ai covers the full data
+            lifecycle with autonomous AI agents.
+        </p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div id="bento-grid" class="hidden md:grid grid-cols-3 gap-4 px-3 lg:px-6">
+        <!-- Card 0: AI Pipeline Orchestration — dark-green, cog background bottom-right -->
+        <article
+            data-index="0"
+           
+            class="bento-item reveal-card col-span-2 row-span-1 rounded-xl bg-dark-green group cursor-default overflow-hidden"
+            data-direction="left"
+        >
+            <div class="relative h-full p-8 md:p-9">
+                <div
+                    class="absolute bottom-0 right-0 w-40 h-40 md:w-48 md:h-48 flex items-end justify-end pointer-events-none"
+                >
+                    <CogIcon
+                        width={160}
+                        height={160}
+                        class="text-light-white/[0.06] group-hover:text-light-white/[0.09] cog-spin"
+                    />
+                </div>
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                        <h3
+                            class="font-sans text-lg md:text-xl font-bold text-light-white tracking-tight mb-3"
+                        >
+                            {features[0].title}
+                        </h3>
+                        <p
+                            class="font-sans text-sm md:text-[15px] text-dark-white/60 leading-relaxed max-w-xl text-pretty"
+                        >
+                            {features[0].desc}
+                        </p>
+                    </div>
+                    <div
+                        class="flex items-center gap-5 mt-6"
+                    >
+                        <span
+                            class="font-mono text-xs font-semibold text-light-yellow/80 tracking-tight"
+                            >&infin; auto-scaling</span
+                        >
+                        <span class="w-1 h-1 rounded-full bg-light-white/[0.1]"
+                        ></span>
+                        <span
+                            class="font-mono text-xs font-semibold text-light-yellow/80 tracking-tight"
+                            >98% efficiency</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 1: Schema Drift Detection — light-green, arrow-path background bottom-left -->
+        <article
+            data-index="1"
+           
+            class="bento-item reveal-card col-span-1 row-span-1 rounded-xl bg-light-green group cursor-default overflow-hidden"
+            data-direction="right"
+        >
+            <div class="relative h-full p-8">
+                <div class="absolute inset-0 bg-dark-green/0 group-hover:bg-dark-green/[0.06] transition-colors duration-300 ease-out rounded-xl pointer-events-none"></div>
+                <div class="relative z-10 h-full flex flex-col">
+                    <h3
+                        class="font-sans text-lg font-bold text-light-white tracking-tight mb-3"
+                    >
+                        {features[1].title}
+                    </h3>
+                    <p
+                        class="font-sans text-sm text-dark-white/60 leading-relaxed flex-1 text-pretty"
+                    >
+                        {features[1].desc}
+                    </p>
+                    <div
+                        class="flex items-center gap-2 mt-6"
+                    >
+                        <span
+                            class="w-2 h-2 rounded-full bg-light-yellow/80 pulse-dot"
+                        ></span>
+                        <span
+                            class="font-mono text-[11px] text-dark-white/50 uppercase tracking-widest"
+                            >Continuous monitoring</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 2: Self-Healing Pipelines — gradient dark-green → light-green, chart-pie background -->
+        <article
+            data-index="2"
+           
+            class="bento-item reveal-card col-span-1 row-span-2 rounded-xl bg-dark-green group cursor-default overflow-hidden"
+            data-direction="left"
+            style="background: linear-gradient(165deg, #172b36 0%, #114c5a 100%);"
+        >
+            <div class="relative h-full p-8">
+                <div
+                    class="absolute left-1/2 pointer-events-none"
+                    style="top: 62%; transform: translate(-50%, -50%);"
+                >
+                    <ChartPieIcon
+                        width={220}
+                        height={220}
+                        class="text-light-white/[0.05] group-hover:scale-110 transition-all duration-700 ease-out"
+                    />
+                </div>
+                <div class="relative z-10 h-full flex flex-col">
+                    <h3
+                        class="font-sans text-lg font-bold text-light-white tracking-tight mb-3"
+                    >
+                        {features[2].title}
+                    </h3>
+                    <p
+                        class="font-sans text-sm text-dark-white/60 leading-relaxed flex-1 text-pretty"
+                    >
+                        {features[2].desc}
+                    </p>
+                    <div class="mt-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p
+                                    class="font-mono text-2xl md:text-3xl font-bold text-light-yellow/90 tracking-tight"
+                                >
+                                    2.4<span class="text-dark-white/40">s</span>
+                                </p>
+                                <p
+                                    class="font-sans text-xs text-dark-white/40 mt-1"
+                                >
+                                    mean recovery
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <p
+                                    class="font-mono text-2xl md:text-3xl font-bold text-light-yellow/90 tracking-tight"
+                                >
+                                    92<span class="text-dark-white/40">%</span>
+                                </p>
+                                <p
+                                    class="font-sans text-xs text-dark-white/40 mt-1"
+                                >
+                                    auto-resolved
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 3: Real-Time Data Quality — light-yellow, trend-chart background right -->
+        <article
+            data-index="3"
+           
+            class="bento-item reveal-card col-span-2 row-span-1 rounded-xl bg-light-yellow group cursor-default overflow-hidden"
+            data-direction="right"
+        >
+            <div class="relative h-full p-8 md:p-9">
+                <div
+                    class="absolute pointer-events-none"
+                    style="top: 42%; left: 88%; transform: translate(-50%, -50%);"
+                >
+                    <ArrowTrendingUpIcon
+                        width={160}
+                        height={160}
+                        class="trend-svg"
+                    />
+                </div>
+                <div class="relative z-10 h-full flex flex-col justify-between">
+                    <div>
+                        <h3
+                            class="font-sans text-lg md:text-xl font-bold text-dark-green tracking-tight mb-3"
+                        >
+                            {features[3].title}
+                        </h3>
+                        <p
+                            class="font-sans text-sm md:text-[15px] text-dark-green/70 leading-relaxed max-w-xl"
+                        >
+                            {features[3].desc}
+                        </p>
+                    </div>
+                    <div
+                        class="flex flex-wrap gap-2 mt-6"
+                    >
+                        <span
+                            class="font-mono text-[11px] text-dark-green/70 px-2.5 py-1 rounded-md bg-dark-green/[0.06]"
+                            >Anomaly detection</span
+                        >
+                        <span
+                            class="font-mono text-[11px] text-dark-green/70 px-2.5 py-1 rounded-md bg-dark-green/[0.06]"
+                            >Duplicate filtering</span
+                        >
+                        <span
+                            class="font-mono text-[11px] text-dark-green/70 px-2.5 py-1 rounded-md bg-dark-green/[0.06]"
+                            >Outlier alerts</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 4: Multi-Source Ingestion — dark-white, cube background right -->
+        <article
+            data-index="4"
+           
+            class="bento-item reveal-card col-span-1 row-span-1 rounded-xl bg-dark-white/60 group cursor-default overflow-hidden"
+            data-direction="left"
+        >
+            <div class="relative h-full p-7">
+                <div
+                    class="absolute bottom-0 right-0 w-32 h-32 flex items-end justify-end pointer-events-none"
+                >
+                    <CubeIcon
+                        width={120}
+                        height={120}
+                        class="text-dark-green/[0.06] group-hover:scale-110 transition-all duration-500 ease-out"
+                    />
+                </div>
+                <div class="relative z-10 h-full flex flex-col">
+                    <h3
+                        class="font-sans text-base font-bold text-dark-green tracking-tight mb-2"
+                    >
+                        {features[4].title}
+                    </h3>
+                    <p
+                        class="font-sans text-sm text-dark-green/60 leading-relaxed flex-1 text-pretty"
+                    >
+                        {features[4].desc}
+                    </p>
+                    <div class="mt-4">
+                        <span
+                            class="font-mono text-xs text-light-green font-semibold"
+                            >50+</span
+                        >
+                        <span
+                            class="font-sans text-xs text-dark-green/40 ml-1.5"
+                            >native connectors</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 5: Intelligent Transformations — dark-yellow, link background left -->
+        <article
+            data-index="5"
+           
+            class="bento-item reveal-card col-span-1 row-span-1 rounded-xl bg-dark-yellow group cursor-default overflow-hidden"
+            data-direction="right"
+        >
+            <div class="relative h-full p-7">
+                <div class="absolute inset-0 bg-dark-green/0 group-hover:bg-dark-green/[0.06] transition-colors duration-300 ease-out rounded-xl pointer-events-none"></div>
+                <div class="relative z-10 h-full flex flex-col">
+                    <h3
+                        class="font-sans text-base font-bold text-dark-green tracking-tight mb-1"
+                    >
+                        {features[5].title}
+                    </h3>
+                    <p
+                        class="font-mono text-[11px] text-dark-green/50 uppercase tracking-widest mb-3"
+                    >
+                        NLP &middot; SQL
+                    </p>
+                    <p
+                        class="font-sans text-sm text-dark-green/70 leading-relaxed flex-1 text-pretty"
+                    >
+                        {features[5].desc}
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Accordion - Mobile -->
+    <div id="accordion" class="md:hidden flex flex-col gap-2">
+        {
+            features.map((f, i) => (
+                <details
+                    data-index={i}
+                   
+                    class="accordion-panel rounded-xl bg-white overflow-hidden border border-dark-white/30"
+                >
+                    <summary class="flex items-center gap-3 font-sans text-sm font-semibold text-dark-green px-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none transition-colors duration-150 ease-out">
+                        <f.icon
+                            width={16}
+                            height={16}
+                            class="text-dark-green/40 shrink-0"
+                        />
+                        <span>{f.title}</span>
+                    </summary>
+                    <div class="px-5 pb-4">
+                        <p class="font-sans text-sm text-dark-green/60 leading-relaxed">
+                            {f.desc}
+                        </p>
+                    </div>
+                </details>
+            ))
+        }
+    </div>
+</SectionCentered>
+
+<style>
+    .bento-item {
+        transition:
+            transform 400ms cubic-bezier(0.25, 1, 0.5, 1),
+            box-shadow 400ms cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .reveal-heading {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 900ms cubic-bezier(0.25, 1, 0.5, 1), transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .reveal-heading.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal-card {
+        opacity: 0;
+        transition:
+            opacity 500ms cubic-bezier(0.25, 1, 0.5, 1),
+            transform 500ms cubic-bezier(0.25, 1, 0.5, 1),
+            box-shadow 400ms cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .reveal-card[data-direction="left"] {
+        transform: translateX(-60px);
+    }
+    .reveal-card[data-direction="right"] {
+        transform: translateX(60px);
+    }
+    .reveal-card.visible {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .bento-item:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 12px 32px -8px rgba(0, 0, 0, 0.12),
+                0 4px 12px -4px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    /* Card 3 (light-yellow) hover: deeper shadow with yellow tint */
+    .bento-item[data-index="3"]:hover {
+        box-shadow:
+            0 12px 32px -8px rgba(255, 200, 1, 0.2),
+            0 4px 12px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Card 5 (dark-yellow) hover: warm shadow */
+    .bento-item[data-index="5"]:hover {
+        box-shadow:
+            0 12px 32px -8px rgba(255, 153, 50, 0.2),
+            0 4px 12px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    .accordion-panel {
+        transition: border-color 200ms ease-out;
+    }
+
+    .trend-svg {
+    color: rgba(23, 43, 54, 0.06);
+    transition: color 0.5s ease-out;
+  }
+  .group:hover .trend-svg {
+    color: rgba(23, 43, 54, 0.25);
+  }
+
+  @keyframes pulse-dot {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.35;
+            transform: scale(0.85);
+        }
+    }
+    .pulse-dot {
+        animation: pulse-dot 2.5s ease-in-out infinite;
+    }
+
+    @keyframes spin-slow {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    .cog-spin {
+        transition: opacity 500ms ease-out;
+    }
+    .group:hover .cog-spin {
+        animation: spin-slow 4s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal-heading,
+        .reveal-card {
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .bento-item {
+            transition: none !important;
+        }
+        .bento-item:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .pulse-dot {
+            animation: none;
+        }
+        .group:hover .cog-spin {
+            animation: none;
+        }
+        .trend-svg {
+            transition: none !important;
+            animation: none !important;
+        }
+    }
+</style>
+
+<script>
+    (() => {
+        let activeIndex = -1;
+        let wasAbove = window.innerWidth >= 768;
+        const mql = window.matchMedia("(min-width: 768px)");
+
+        const bentoItems = document.querySelectorAll(".bento-item");
+        bentoItems.forEach((item) => {
+            item.addEventListener("mouseenter", () => {
+                activeIndex = parseInt(item.dataset.index ?? "-1");
+            });
+            item.addEventListener("mouseleave", () => {
+                activeIndex = -1;
+            });
+        });
+
+        const panels = document.querySelectorAll(".accordion-panel");
+        panels.forEach((panel) => {
+            panel.addEventListener("toggle", () => {
+                if (panel.open) {
+                    panels.forEach((other) => {
+                        if (other !== panel) other.open = false;
+                    });
+                    activeIndex = parseInt(panel.dataset.index ?? "-1");
+                }
+            });
+        });
+
+        const check = () => {
+            const isAbove = window.innerWidth >= 768;
+            if (isAbove === wasAbove) return;
+            wasAbove = isAbove;
+
+            if (!isAbove && activeIndex >= 0) {
+                const panel = panels[activeIndex];
+                if (panel) panel.open = true;
+            }
+        };
+
+        window.addEventListener("resize", check);
+
+        // Stroke-draw animation for Real-Time Data Quality arrow
+        const trendSvg = document.querySelector(".trend-svg");
+        if (trendSvg) {
+            const path = trendSvg.querySelector("path");
+            if (path) {
+                const len = path.getTotalLength();
+                path.style.strokeDasharray = len;
+                path.style.strokeDashoffset = len;
+                path.style.transition = "stroke-dashoffset 1.5s cubic-bezier(0.25, 1, 0.5, 1)";
+                const card = trendSvg.closest(".group");
+                if (card) {
+                    card.addEventListener("mouseenter", () => {
+                        path.style.strokeDashoffset = "0";
+                    });
+                    card.addEventListener("mouseleave", () => {
+                        path.style.strokeDashoffset = len;
+                    });
+                }
+                const mqlMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+                if (mqlMotion.matches) {
+                    path.style.transition = "none";
+                }
+            }
+        }
+
+        // Scroll reveal: heading + cards
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const delay = parseInt(el.dataset.index ?? '0') * 60;
+                el.style.transitionDelay = `${delay}ms`;
+                el.classList.add('visible');
+                revealObserver.unobserve(el);
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        const headingEl = document.querySelector('.reveal-heading');
+        if (headingEl) revealObserver.observe(headingEl);
+
+        document.querySelectorAll('.reveal-card').forEach((card) => {
+            revealObserver.observe(card);
+        });
+
+        // Pie chart bar slice animation for Self-Healing Pipelines
+        const pieCard = document.querySelector('.bento-item[data-index="2"]');
+        if (pieCard) {
+            const pieSvg = pieCard.querySelector("svg");
+            if (pieSvg) {
+                const paths = pieSvg.querySelectorAll("path");
+                const bar = paths[1];
+                if (bar) {
+                    bar.style.transition = "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)";
+                    pieCard.addEventListener("mouseenter", () => {
+                        bar.style.transform = "translate(5px, -4px)";
+                    });
+                    pieCard.addEventListener("mouseleave", () => {
+                        bar.style.transform = "translate(0, 0)";
+                    });
+                }
+                const mqlMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+                if (mqlMotion.matches) {
+                    bar.style.transition = "none";
+                }
+            }
+        }
+    })();
+</script>

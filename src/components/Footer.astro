@@ -1,0 +1,238 @@
+---
+import ChevronRightIcon from "../assets/svg/chevron-right.svg";
+
+const FOOTER_LINKS = [
+    {
+        heading: "Product",
+        links: [
+            { label: "Features", href: "#features" },
+            { label: "Pricing", href: "#pricing" },
+            { label: "Integrations", href: "#" },
+        ],
+    },
+    {
+        heading: "Company",
+        links: [
+            { label: "About", href: "#" },
+            { label: "Blog", href: "#" },
+            { label: "Careers", href: "#" },
+        ],
+    },
+    {
+        heading: "Resources",
+        links: [
+            { label: "Documentation", href: "#" },
+            { label: "API Reference", href: "#" },
+            { label: "Support", href: "#" },
+        ],
+    },
+];
+---
+
+<footer
+   
+    class="bg-dark-green rounded-2xl mx-4 my-12 md:mx-8 mb-4 md:mb-8 drop-shadow-[0_0_50px_rgba(255,200,1,0.25)] relative z-[41] overflow-x-hidden"
+>
+    <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="flex flex-wrap items-start justify-between gap-y-8">
+            <div class="max-w-xs reveal-footer" data-index="0">
+                <div class="w-8 h-px bg-light-yellow/40 mb-4"></div>
+                <p
+                    class="font-semibold text-md text-light-white/80 leading-relaxed"
+                >
+                    AI-driven data automation platform transforming how you work
+                    with data at scale.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-start gap-x-10 gap-y-6">
+                {
+                    FOOTER_LINKS.map((group, gi) => (
+                        <div class="reveal-footer" data-index={gi + 1}>
+                            <h4 class="font-sans text-sm font-semibold text-light-white mb-4">
+                                {group.heading}
+                            </h4>
+                            <ul class="space-y-3">
+                                {group.links.map((link) => (
+                                    <li>
+                                        <a
+                                            href={link.href}
+                                            class="footer-link font-sans text-sm text-light-white/50 hover:text-light-yellow transition-colors duration-150 ease-out"
+                                        >
+                                            <span>{link.label}</span>
+                                            <ChevronRightIcon
+                                                width={12}
+                                                height={12}
+                                                class="footer-link-icon"
+                                            />
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+
+        <div
+            class="mt-12 pt-8 border-t border-light-white/10 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+            <p class="font-sans text-xs text-light-white/30">
+                &copy; {new Date().getFullYear()} synth.ai. All rights reserved.
+            </p>
+            <div class="flex items-center gap-6">
+                <a
+                    href="#"
+                    class="font-sans text-xs text-light-white/30 hover:text-light-yellow transition-colors duration-150 ease-out"
+                    >Privacy Policy</a
+                >
+                <a
+                    href="#"
+                    class="font-sans text-xs text-light-white/30 hover:text-light-yellow transition-colors duration-150 ease-out"
+                    >Terms of Service</a
+                >
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-center relative">
+            <a
+                href="/"
+                class="footer-brand font-mono text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tighter relative"
+            >
+                <span class="letter" data-index="0">s</span>
+                <span class="letter" data-index="1">y</span>
+                <span class="letter" data-index="2">n</span>
+                <span class="letter" data-index="3">t</span>
+                <span class="letter" data-index="4">h</span>
+                <span class="letter" data-index="5">.</span>
+                <span class="letter" data-index="6">a</span>
+                <span class="letter" data-index="7">i</span>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .footer-link-icon {
+        opacity: 0;
+        translate: 4px 0;
+        transition: all 150ms ease-out;
+    }
+
+    .footer-link:hover .footer-link-icon {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    .footer-brand {
+        text-decoration: none;
+        display: inline-flex;
+        gap: 1px;
+    }
+
+    .footer-brand .letter {
+        display: inline-block;
+        color: rgba(241, 246, 244, 0.35);
+        font-weight: 700;
+        transition:
+            color 150ms ease-out,
+            font-weight 150ms ease-out,
+            transform 150ms ease-out;
+        cursor: default;
+    }
+
+    .footer-brand .letter.active {
+        color: #ffc801;
+        font-weight: 900;
+        transform: translateY(-2px) scale(1.08);
+    }
+
+    .footer-brand .letter[data-index="5"] {
+        color: #ffc801;
+        font-weight: 700;
+    }
+    .footer-brand .letter[data-index="5"].active {
+        transform: translateY(-2px) scale(1.15);
+        color: #ffc801;
+    }
+
+    .reveal-footer {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 500ms cubic-bezier(0.25, 1, 0.5, 1), transform 500ms cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .reveal-footer.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal-footer {
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .footer-brand .letter.active {
+            transform: none !important;
+        }
+    }
+</style>
+
+<script is:inline>
+    (() => {
+        const letters = document.querySelectorAll(".footer-brand .letter");
+        if (!letters.length) return;
+
+        let timeout;
+
+        const activate = (i) => {
+            const cascade = [-2, -1, 0, 1, 2];
+            cascade.forEach((offset) => {
+                const idx = i + offset;
+                if (idx >= 0 && idx < letters.length) {
+                    letters[idx].classList.add("active");
+                }
+            });
+        };
+
+        const deactivate = () => {
+            letters.forEach((l) => l.classList.remove("active"));
+        };
+
+        letters.forEach((letter, i) => {
+            letter.addEventListener("mouseenter", () => {
+                clearTimeout(timeout);
+                deactivate();
+                requestAnimationFrame(() => activate(i));
+            });
+        });
+
+        document
+            .querySelector(".footer-brand")
+            ?.addEventListener("mouseleave", () => {
+                timeout = setTimeout(deactivate, 300);
+            });
+
+        // Scroll reveal for footer
+        const footerObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const delay = parseInt(el.dataset.index ?? '0') * 100;
+                el.style.transitionDelay = `${delay}ms`;
+                el.classList.add('visible');
+                footerObserver.unobserve(el);
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal-footer').forEach((el) => {
+            footerObserver.observe(el);
+        });
+    })();
+</script>

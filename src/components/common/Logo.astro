@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href="/" class={className}>
+  <span class="font-mono text-2xl font-bold tracking-tighter text-dark-green">synth</span>
+  <span class="font-mono text-2xl font-bold text-light-yellow">.</span>
+  <span class="font-mono text-2xl font-bold text-dark-green">ai</span>
+</a>
+
+<style>
+  a {
+    text-decoration: none;
+  }
+</style>
